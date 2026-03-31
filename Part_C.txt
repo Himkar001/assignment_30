@@ -1,0 +1,65 @@
+PART C — Interview Ready (Logistic Regression)
+
+  -----------------------------------------------------------------------
+  Q1 — What is Logistic Regression? Is it classification or regression?
+  -----------------------------------------------------------------------
+
+Answer: Logistic Regression is a supervised machine learning algorithm
+used for classification problems. Despite its name, it is not used for
+regression tasks but for predicting discrete outcomes (usually binary: 0
+or 1).
+
+It works by applying a sigmoid function to a linear combination of input
+features, converting the output into a probability between 0 and 1.
+
+Explanation: - If probability > 0.5 → class 1 - If probability < 0.5 →
+class 0 - Used in problems like spam detection, disease prediction, etc.
+
+  -------------------------------------------
+  Q2 — Coding: Train-Test Split and Scaling
+  -------------------------------------------
+
+Code: from sklearn.model_selection import train_test_split from
+sklearn.preprocessing import StandardScaler
+
+Train-test split
+
+X_train, X_test, y_train, y_test = train_test_split( X, y,
+test_size=0.2, random_state=42 )
+
+Feature scaling
+
+scaler = StandardScaler() X_train = scaler.fit_transform(X_train) X_test
+= scaler.transform(X_test)
+
+Explanation: - Splits data into training and testing sets - Applies
+standard scaling to normalize feature values - Prevents features with
+large values from dominating
+
+  ----------------------------------------------------------
+  Q3 — What is a Confusion Matrix? What does it represent?
+  ----------------------------------------------------------
+
+Answer: A confusion matrix is a table used to evaluate the performance
+of a classification model.
+
+It compares actual vs predicted values and consists of:
+
+-   True Positive (TP): Correctly predicted positive
+-   True Negative (TN): Correctly predicted negative
+-   False Positive (FP): Incorrectly predicted positive
+-   False Negative (FN): Incorrectly predicted negative
+
+Matrix Format: Predicted 0 1 Actual 0 TN FP 1 FN TP
+
+Explanation: - Helps understand model errors - Used to calculate metrics
+like accuracy, precision, recall, and F1-score
+
+  ---------------
+  FINAL SUMMARY
+  ---------------
+
+-   Logistic Regression is used for classification, not regression
+-   Train-test split ensures proper evaluation
+-   Scaling improves model performance
+-   Confusion matrix gives detailed error analysis

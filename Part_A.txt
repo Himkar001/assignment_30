@@ -1,0 +1,91 @@
+PART A — Concept Application (Logistic Regression on SUV Dataset)
+
+  -------------------------------
+  1. Data Loading & Exploration
+  -------------------------------
+
+Code: import pandas as pd
+
+df = pd.read_csv(“Social_Network_Ads.csv”)
+
+print(df.head()) print(“Shape:”, df.shape) print(“Columns:”, df.columns)
+print(df.info()) print(df.isnull().sum())
+
+Explanation: - Loads dataset using pandas - Displays structure and basic
+info - Checks for missing values
+
+Output (example): - First 5 rows displayed - Shape: (400, 5) - No
+missing values
+
+  -----------------------
+  2. Data Preprocessing
+  -----------------------
+
+Code: from sklearn.preprocessing import LabelEncoder
+
+df = df.dropna()
+
+le = LabelEncoder() df[‘Gender’] = le.fit_transform(df[‘Gender’])
+
+X = df[[‘Age’, ‘EstimatedSalary’]] y = df[‘Purchased’]
+
+Explanation: - Missing values removed (if any) - Gender encoded into
+numeric - Selected relevant features - Separated features (X) and target
+(y)
+
+Output: - Gender converted to 0/1 - X contains Age & Salary - y contains
+Purchased
+
+  ---------------------
+  3. Train-Test Split
+  ---------------------
+
+Code: from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split( X, y,
+test_size=0.2, random_state=42 )
+
+Explanation: - Splits dataset into training (80%) and testing (20%) -
+Ensures reproducibility using random_state
+
+Output: - X_train, X_test, y_train, y_test created
+
+  --------------------
+  4. Feature Scaling
+  --------------------
+
+Code: from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train) X_test =
+scaler.transform(X_test)
+
+Explanation: - Standardizes features (mean=0, std=1) - Prevents
+dominance of large-scale features
+
+Output: - Scaled feature values
+
+  -----------------------------------------
+  5. Model Training (Logistic Regression)
+  -----------------------------------------
+
+Code: from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression() model.fit(X_train, y_train)
+
+Explanation: - Trains Logistic Regression model - Learns relationship
+between features and target
+
+Output: - Model successfully trained
+
+  ---------------
+  FINAL SUMMARY
+  ---------------
+
+-   Dataset loaded and explored
+-   Data cleaned and encoded
+-   Features selected
+-   Data split into train/test
+-   Features scaled
+-   Logistic Regression model trained

@@ -1,0 +1,67 @@
+PART D — AI-Augmented Task (Logistic Regression)
+
+  --------------------
+  Prompt Given to AI
+  --------------------
+
+“Explain Logistic Regression with Python example using sklearn on SUV
+dataset.”
+
+  ------------------------------
+  AI Generated Output (Sample)
+  ------------------------------
+
+Logistic Regression is a supervised learning algorithm used for binary
+classification. It predicts probability using a sigmoid function.
+
+Example Code:
+
+import pandas as pd from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler from
+sklearn.linear_model import LogisticRegression
+
+Load dataset
+
+df = pd.read_csv(“Social_Network_Ads.csv”)
+
+Features and target
+
+X = df[[‘Age’, ‘EstimatedSalary’]] y = df[‘Purchased’]
+
+Split
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+Scaling
+
+scaler = StandardScaler() X_train = scaler.fit_transform(X_train) X_test
+= scaler.transform(X_test)
+
+Model
+
+model = LogisticRegression() model.fit(X_train, y_train)
+
+  ------------
+  Evaluation
+  ------------
+
+1.  Is the code correct?
+
+Yes, the code is mostly correct: - Proper libraries are imported -
+Dataset is loaded correctly - Train-test split is applied - Scaling is
+done properly - Logistic Regression model is trained
+
+Minor Issues: - random_state is not set (results may vary) - Gender
+column not encoded (if included in dataset)
+
+  ----------------------------------------
+  2. Are steps complete?
+  ----------------------------------------
+  FINAL VERDICT
+
+  ----------------------------------------
+
+-   The AI output is correct but not fully complete
+-   It provides a good starting point but misses important preprocessing
+    and evaluation steps
+-   Improvements are required for production-level implementation
